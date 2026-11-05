@@ -207,6 +207,8 @@ func CrossBuildImage(cfg *Settings, platform string) (string, error) {
 		tagSuffix = "s390x-debian11"
 	case strings.HasPrefix(platform, "linux"):
 		tagSuffix = "main-debian11"
+	case platform == "windows/amd64" || platform == "windows/386":
+		tagSuffix = "main-debian11"
 	case platform == "windows/arm64":
 		tagSuffix = "windows-arm64-debian12"
 	}
@@ -338,14 +340,6 @@ func (b GolangCrossBuilder) Build() error {
 	if _, err := os.Stat(quarkHostPath); err == nil {
 		quarkMountPath := filepath.ToSlash(filepath.Dir(mountPoint)) + "/otel-quark-receiver"
 		args = append(args, "-v", quarkHostPath+":"+quarkMountPath+":ro")
-	}
-
-	// Mount the go-quark sibling repo if present, so that the local replace
-	// directive in internal/edot/go.mod resolves inside the container.
-	goQuarkHostPath := filepath.Join(filepath.Dir(repoInfo.RootDir), "go-quark")
-	if _, err := os.Stat(goQuarkHostPath); err == nil {
-		goQuarkMountPath := filepath.ToSlash(filepath.Dir(mountPoint)) + "/go-quark"
-		args = append(args, "-v", goQuarkHostPath+":"+goQuarkMountPath+":ro")
 	}
 
 	// If in a git worktree, mount the main repo's .git directory into the
