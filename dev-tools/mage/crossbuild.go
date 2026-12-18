@@ -334,12 +334,15 @@ func (b GolangCrossBuilder) Build() error {
 		"-v", repoInfo.RootDir+":"+mountPoint,
 	)
 
-	// Mount the otel-quark-receiver sibling repo if present, so that the local
-	// replace directive in internal/edot/go.mod resolves inside the container.
-	quarkHostPath := filepath.Join(filepath.Dir(repoInfo.RootDir), "otel-quark-receiver")
-	if _, err := os.Stat(quarkHostPath); err == nil {
-		quarkMountPath := filepath.ToSlash(filepath.Dir(mountPoint)) + "/otel-quark-receiver"
-		args = append(args, "-v", quarkHostPath+":"+quarkMountPath+":ro")
+	// Mount the otel-quark-receiver and go-quark sibling repos if present, so
+	// that the local replace directives in internal/edot/go.mod resolve inside
+	// the container.
+	for _, sibling := range []string{"otel-quark-receiver", "go-quark"} {
+		hostPath := filepath.Join(filepath.Dir(repoInfo.RootDir), sibling)
+		if _, err := os.Stat(hostPath); err == nil {
+			mountPath := filepath.ToSlash(filepath.Dir(mountPoint)) + "/" + sibling
+			args = append(args, "-v", hostPath+":"+mountPath+":ro")
+		}
 	}
 
 	// If in a git worktree, mount the main repo's .git directory into the

@@ -9,6 +9,10 @@ replace github.com/elastic/beats/v7 => ../../beats
 
 replace github.com/elastic/otel-quark-receiver/quarkreceiver => ./../../../otel-quark-receiver/quarkreceiver
 
+// Local go-quark, matching the replace in otel-quark-receiver/quarkreceiver/go.mod
+// (replace directives of dependencies are not applied to the main module).
+replace github.com/elastic/go-quark => ./../../../go-quark
+
 require (
 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1
 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
