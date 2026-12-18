@@ -139,7 +139,7 @@ func installCmd(streams *cli.IOStreams, cmd *cobra.Command) error {
 
 	runUninstallBinary, _ := cmd.Flags().GetBool(flagInstallRunUninstallFromBinary)
 	if status == install.Installed && force && runUninstallBinary {
-		fmt.Fprintln(streams.Out, "Uninstall will not be ran from the agent installed in system path, components may persist.")
+		fmt.Fprintln(streams.Out, "Uninstall will not be run from the agent installed in system path; components may persist.")
 	}
 
 	nonInteractive, _ := cmd.Flags().GetBool("non-interactive")
@@ -263,7 +263,7 @@ func installCmd(streams *cli.IOStreams, cmd *cobra.Command) error {
 				return err
 			}
 		} else {
-			err := install.Uninstall(cmd.Context(), cfgFile, topPath, "", log, progBar, false)
+			err := install.Uninstall(cmd.Context(), cfgFile, topPath, "", log, progBar, false, "")
 			if err != nil {
 				progBar.Describe("Uninstall from binary failed")
 				return err
@@ -289,7 +289,7 @@ func installCmd(streams *cli.IOStreams, cmd *cobra.Command) error {
 		defer func() {
 			if err != nil {
 				progBar.Describe("Uninstalling")
-				innerErr := install.Uninstall(cmd.Context(), cfgFile, topPath, "", log, progBar, false)
+				innerErr := install.Uninstall(cmd.Context(), cfgFile, topPath, "", log, progBar, false, "")
 				if innerErr != nil {
 					progBar.Describe("Failed to Uninstall")
 				} else {
