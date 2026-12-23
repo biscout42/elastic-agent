@@ -334,10 +334,9 @@ func (b GolangCrossBuilder) Build() error {
 		"-v", repoInfo.RootDir+":"+mountPoint,
 	)
 
-	// Mount the otel-quark-receiver and go-quark sibling repos if present, so
-	// that the local replace directives in internal/edot/go.mod resolve inside
-	// the container.
-	for _, sibling := range []string{"otel-quark-receiver", "go-quark"} {
+	// Mount the otel-quark-receiver sibling repo if present, so that the local
+	// replace directive in internal/edot/go.mod resolves inside the container.
+	for _, sibling := range []string{"otel-quark-receiver"} {
 		hostPath := filepath.Join(filepath.Dir(repoInfo.RootDir), sibling)
 		if _, err := os.Stat(hostPath); err == nil {
 			mountPath := filepath.ToSlash(filepath.Dir(mountPoint)) + "/" + sibling

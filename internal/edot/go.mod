@@ -9,10 +9,6 @@ replace github.com/elastic/beats/v7 => ../../beats
 
 replace github.com/elastic/otel-quark-receiver/quarkreceiver => ./../../../otel-quark-receiver/quarkreceiver
 
-// Local go-quark, matching the replace in otel-quark-receiver/quarkreceiver/go.mod
-// (replace directives of dependencies are not applied to the main module).
-replace github.com/elastic/go-quark => ./../../../go-quark
-
 require (
 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1
 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
@@ -350,7 +346,7 @@ require (
 	github.com/elastic/go-licenser v0.4.2 // indirect
 	github.com/elastic/go-lumber v0.2.0 // indirect
 	github.com/elastic/go-perf v0.0.0-20260224073651-af0ee0c731b7 // indirect
-	github.com/elastic/go-quark v0.11.0 // indirect
+	github.com/elastic/go-quark v0.12.0 // indirect
 	github.com/elastic/go-seccomp-bpf v1.6.0 // indirect
 	github.com/elastic/go-sfdc v0.0.0-20260504130806-a46e22d049d9 // indirect
 	github.com/elastic/go-structform v0.0.12 // indirect
